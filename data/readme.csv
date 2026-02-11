@@ -1,0 +1,17 @@
+﻿Field Name,Desctiption/Definition,Comments/Examples
+ID,Incident ID number associated with Computer Aided Dispatch (CAD) record,
+Dispatch_Time,Time first Paramedic unit assigned to incident,
+Incident_Type,Type of incident,
+Priority_Number,Triaged priority of incident,"Toronto Paramedic Services 'triages"" or determines the priority level of all 9.1.1. calls using the Medical Priority Dispatch System (MPDS) to categorize information provided by the caller(s). The triaged priority is then translated into the Priority Number. 
+
+Priority #   Description 1                        Delta 
+3                        Charlie
+4                       Bravo 
+5                        Alpha
+9                       Echo 
+11                      Alpha1 
+12                      Alpha2 
+13                      Alpha3
+14                      Code 2"
+Units_Arrived_At_Scene,Number of Paramedic units that arrived on scene of incident,
+Forward_Sortation_Area,General location of incident based on Postal Code Forward Sortation Area,
