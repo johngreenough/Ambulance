@@ -4,10 +4,13 @@ requests
 python-dotenv
 PyYAML
 scikit-learn
-docplex
+gurobipy
 simpy
 googlemaps
 streamlit
 folium
 nbformat
 nbconvert
+pgeocode
+matplotlib
+seaborn

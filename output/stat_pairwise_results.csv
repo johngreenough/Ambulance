@@ -1,0 +1,4 @@
+metric,better_direction,baseline_mean,optimized_mean,mean_diff (opt-base),t_stat,t_p,t_significant,mw_p,mw_significant,cohens_d,effect_size,boot_CI_95_lo,boot_CI_95_hi,CI_excludes_zero
+Avg response time (min),lower,331.2288,49.8782,-281.3506,50.6598,0.0,Yes,0.0,Yes,16.02,large,-292.2049,-270.9957,Yes
+P90 response time (min),lower,359.3,97.5805,-261.7196,8.7849,0.0,Yes,0.0,Yes,2.778,large,-320.2015,-208.0602,Yes
+SLA compliance rate,higher,0.5832,0.5442,-0.039,18.2311,0.0,Yes,0.0,Yes,5.7652,large,-0.0431,-0.0349,Yes

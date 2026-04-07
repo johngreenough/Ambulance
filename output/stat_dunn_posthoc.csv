@@ -1,0 +1,19 @@
+metric,group_A,group_B,mean_A,mean_B,p_raw,p_bonferroni,significant
+Avg response time (min),baseline,optimized,331.229,49.878,0.0,0.0,Yes
+Avg response time (min),baseline,optimized_high_demand,331.229,105.536,0.0,0.0,Yes
+Avg response time (min),baseline,optimized_more_ambulances,331.229,9.919,0.0,0.0,Yes
+Avg response time (min),optimized,optimized_high_demand,49.878,105.536,0.0,0.0,Yes
+Avg response time (min),optimized,optimized_more_ambulances,49.878,9.919,0.0,0.0,Yes
+Avg response time (min),optimized_high_demand,optimized_more_ambulances,105.536,9.919,0.0,0.0,Yes
+P90 response time (min),baseline,optimized,359.3,97.58,0.0,0.0,Yes
+P90 response time (min),baseline,optimized_high_demand,359.3,173.468,0.0,0.0,Yes
+P90 response time (min),baseline,optimized_more_ambulances,359.3,18.316,0.0,0.0,Yes
+P90 response time (min),optimized,optimized_high_demand,97.58,173.468,0.0,0.0,Yes
+P90 response time (min),optimized,optimized_more_ambulances,97.58,18.316,0.0,0.0,Yes
+P90 response time (min),optimized_high_demand,optimized_more_ambulances,173.468,18.316,0.0,0.0,Yes
+SLA compliance rate,baseline,optimized,0.583,0.544,0.0,0.0,Yes
+SLA compliance rate,baseline,optimized_high_demand,0.583,0.466,0.0,0.0,Yes
+SLA compliance rate,baseline,optimized_more_ambulances,0.583,0.865,0.0,0.0,Yes
+SLA compliance rate,optimized,optimized_high_demand,0.544,0.466,0.0,0.0,Yes
+SLA compliance rate,optimized,optimized_more_ambulances,0.544,0.865,0.0,0.0,Yes
+SLA compliance rate,optimized_high_demand,optimized_more_ambulances,0.466,0.865,0.0,0.0,Yes

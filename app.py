@@ -87,7 +87,11 @@ def load_outputs() -> dict[str, pd.DataFrame]:
             + ", ".join(missing)
             + ". Run notebooks in order: `ambulance_zoning/eda.ipynb` -> `demand_model.ipynb` -> `optimization.ipynb` -> `simulation.ipynb`."
         )
-    return {k: pd.read_csv(p) for k, p in files.items()}
+    data = {k: pd.read_csv(p) for k, p in files.items()}
+    # optimization.ipynb outputs 'priority_weighted_demand'; app expects 'demand_score'
+    if "priority_weighted_demand" in data["assignments"].columns:
+        data["assignments"] = data["assignments"].rename(columns={"priority_weighted_demand": "demand_score"})
+    return data
 
 
 @st.cache_data(show_spinner=False)
@@ -449,14 +453,55 @@ tabs = st.tabs(
 
 with tabs[0]:
     st.subheader("Home: Operational Overview")
+
+    # Infer SLA target from response standards (mirrors simulation.ipynb logic)
+    rsp_plan = pd.to_numeric(
+        response_standard.get("Plan in Minutes", pd.Series([], dtype=float)), errors="coerce"
+    )
+    sla_candidates = rsp_plan[(rsp_plan >= 3) & (rsp_plan <= 20)]
+    sla_target = float(sla_candidates.median()) if not sla_candidates.empty else 9.0
+
+    # Optimization metrics: demand-weighted travel times from active zone assignments
+    opt = st.session_state.active_assignments
+    opt_avg = weighted_avg_time(opt)
+    opt_p90 = weighted_p90_time(opt)
+
+    # Baseline metrics for delta comparison
+    base = baseline_assignments(travel, demand)
+    base_avg = weighted_avg_time(base)
+    improvement = base_avg - opt_avg
+
+    # SLA compliance: demand-weighted share of FSAs with travel_time <= SLA target
+    if not opt.empty and "travel_time_minutes" in opt.columns:
+        w = opt["demand_score"].fillna(1.0)
+        within = w[opt["travel_time_minutes"].fillna(9999) <= sla_target].sum()
+        sla_compliance = float(within / max(1.0, w.sum()))
+    else:
+        sla_compliance = 0.0
+
+    # Peak station utilization: station carrying the largest share of total demand
+    station_util = opt.groupby("station", as_index=False)["demand_score"].sum()
+    station_util["busy_fraction"] = station_util["demand_score"] / max(1.0, station_util["demand_score"].sum())
+
     k1, k2, k3, k4, k5 = st.columns(5)
-    k1.metric("Avg response", fmt_minutes(metrics.get("avg_response_minutes", 0.0)))
-    k2.metric("P90 response", fmt_minutes(metrics.get("p90_response_minutes", 0.0)))
-    k3.metric("Calls within target", fmt_percent(metrics.get("sla_compliance_rate", 0.0), fraction=True))
-    k4.metric("Expected coverage gap", fmt_minutes(max(0.0, float(metrics.get("avg_response_minutes", 0.0)) - 8.0)))
-    station_util = st.session_state.active_assignments.groupby("station", as_index=False)["demand_score"].sum()
-    station_util["busy_fraction"] = station_util["demand_score"] / max(1.0, station_util["demand_score"].max())
-    k5.metric("Peak utilization", fmt_percent(station_util["busy_fraction"].max(), fraction=True))
+    k1.metric(
+        "Avg travel time (optimized)",
+        fmt_minutes(opt_avg),
+        delta=f"{fmt_minutes(improvement)} vs baseline",
+        delta_color="normal",
+    )
+    k2.metric("P90 travel time", fmt_minutes(opt_p90))
+    k3.metric(
+        f"Within {fmt_minutes(sla_target)} SLA",
+        fmt_percent(sla_compliance, fraction=True),
+    )
+    k4.metric(
+        "Avg gap vs SLA",
+        fmt_minutes(max(0.0, opt_avg - sla_target)),
+        delta=f"SLA target: {fmt_minutes(sla_target)}",
+        delta_color="off",
+    )
+    k5.metric("Peak station load", fmt_percent(station_util["busy_fraction"].max(), fraction=True))
 
     if {"lat", "lon"}.issubset(demand.columns):
         map_demand = demand.merge(

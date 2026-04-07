@@ -1,0 +1,4 @@
+metric,H_stat,p_value,significant
+Avg response time (min),74.0741,0.0,Yes
+P90 response time (min),73.4267,0.0,Yes
+SLA compliance rate,74.0741,0.0,Yes

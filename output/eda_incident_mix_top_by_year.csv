@@ -1,0 +1,16 @@
+year,incident_type,size
+2021.0,Medical,269296
+2021.0,Motor Vehicle Collision,8317
+2021.0,Emergency Transfer,7134
+2021.0,Fire,760
+2021.0,-,630
+2022.0,Medical,272355
+2022.0,Motor Vehicle Collision,8507
+2022.0,Emergency Transfer,7086
+2022.0,Fire,694
+2022.0,Airport Standby,31
+2023.0,Medical,283296
+2023.0,Motor Vehicle Collision,9055
+2023.0,Emergency Transfer,7113
+2023.0,Fire,591
+2023.0,Airport Standby,26
